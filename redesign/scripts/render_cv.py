@@ -7,7 +7,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 R=Path(__file__).resolve().parents[1]
-data=json.loads((R/'content/cv.json').read_text());secs={s['title']:s for s in data['sections']}
+data=json.loads((R/'content/cv.json').read_text(encoding='utf-8'));secs={s['title']:s for s in data['sections']}
 pdfmetrics.registerFont(TTFont('Goudy',str(R/'public/fonts/GoudyBookletter1911.ttf')))
 pdfmetrics.registerFont(TTFont('Fragment',str(R/'public/fonts/FragmentMono-Regular.ttf')))
 INK=HexColor('#292c27');MUTED=HexColor('#606257');RULE=HexColor('#c5c4b7');ACCENT=HexColor('#a14c35');PAPER=HexColor('#f4f1e9')
@@ -99,15 +99,22 @@ section('Talks, posters & non-refereed contributions','Talks, posters & non-refe
 c.save();print('PDF pages:',page)
 # An accessible full HTML CV uses the same canonical JSON.
 esc=html.escape
-parts=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curriculum vitae — François Lespinasse</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head><body><header><a class="brand" href="index.html">f<span>∴</span>l</a><nav><a href="index.html">Back to portfolio</a><a href="Francois-Lespinasse-CV.pdf" download>PDF ↓</a></nav></header><main class="cv-page"><span class="micro">CURRICULUM VITAE / NOVEMBER 2026</span><h1>François Lespinasse</h1><p>'+esc(data['intro'])+'</p><a class="textlink" href="Francois-Lespinasse-CV.pdf" download>Download the typeset CV ↓</a><nav class="cv-filter" aria-label="CV sections">']
+parts=[(R/'content/cv-header.html').read_text(encoding='utf-8').replace('<!--CV_INTRO-->', esc(data['intro']))]
+project_links={
+ 'Milieux Institute x Applied AI Institute GenAI Studio': ('mechanical-meanderings', 'Mechanical Meanderings'),
+ 'The Monolith — Creative direction': ('the-monolith', 'The Monolith'),
+}
 for i,s in enumerate(data['sections']):parts.append(f'<a href="#s{i}">{esc(s["title"])}</a>')
 parts.append('</nav>')
 for i,s in enumerate(data['sections']):
  parts.append(f'<section id="s{i}"><h2>{esc(s["title"])}</h2>')
  for e in s['entries']:
   parts.append('<article class="cv-entry">'+('<h3>'+esc(e['title'])+'</h3>' if e['title'] else '')+'<p>'+esc(clean(e['body']))+'</p><div class="links">')
+  if e['title'] in project_links:
+   slug,label=project_links[e['title']]
+   parts.append(f'<a href="/projects/{slug}">{label} project page ↗</a>')
   for a in e['links']:parts.append('<a href="'+esc(a['url'],quote=True)+'" target="_blank" rel="noreferrer">'+esc(a['label'])+' ↗</a>')
   parts.append('</div></article>')
  parts.append('</section>')
-parts.append('<a class="textlink" href="index.html">Return to the portfolio ←</a></main></body></html>')
-(R/'public/cv.html').write_text(''.join(parts))
+parts.append('<a class="textlink" href="/">Return to the portfolio ←</a></main></body></html>')
+(R/'public/cv.html').write_text(''.join(parts),encoding='utf-8')

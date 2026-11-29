@@ -1,0 +1,29 @@
+/* The site gutter already caps the desktop content width. Apply it only once. */
+.project-page{margin-inline:var(--gutter);padding:clamp(40px,5vw,80px) 0 65px}
+.project-heading{margin-bottom:clamp(26px,4vw,50px)}
+.project-heading h1{font-size:clamp(28px,7.9vw,112px);line-height:.95;letter-spacing:-.045em;margin:20px 0 24px}
+.project-heading h1 em{color:var(--accent)}
+.project-lead{max-width:36ch;font-size:clamp(23px,3vw,36px);line-height:1.22;margin-bottom:0}
+.project-media{max-width:1200px;margin:0 0 clamp(40px,6vw,72px)}
+.project-media img{display:block;width:100%;height:auto}
+.project-media figcaption{margin-top:12px;color:var(--muted)}
+.project-media a,.project-facts a{text-decoration:underline;text-underline-offset:.2em}
+.project-reading{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(30px,7vw,110px);max-width:1200px;margin-bottom:60px}
+.project-copy{max-width:67ch}
+.project-copy h2{font-size:clamp(29px,4vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0 0 16px}
+.project-copy p+h2{margin-top:36px}
+.project-facts{align-self:start;border-top:1px solid var(--rule);padding-top:16px}
+.project-facts h2,.project-facts dt{font:11px/1.5 var(--mono);color:var(--accent)}
+.project-facts dd{margin:2px 0 12px;line-height:1.3}
+.project-facts a{display:block;width:fit-content;margin:12px 0;font:11px/1.5 var(--mono)}
+.project-secondary{max-width:720px}
+.project-navigation{margin:0;padding:18px 0 0;border-top:1px solid var(--rule);justify-content:space-between;gap:16px;flex-wrap:wrap}
+.project-breadcrumbs{margin:0 0 24px;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted)}
+.project-breadcrumbs a,.project-index-card a{text-decoration:underline;text-underline-offset:.2em}
+.project-index-intro{max-width:65ch;margin:0 0 55px}
+.project-index{max-width:1200px;border-top:1px solid var(--rule);padding:25px 0 45px}
+.project-index h2{font-size:clamp(27px,3vw,42px);margin-bottom:22px}
+.project-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,65px)}
+.project-index-card h3{font-size:clamp(24px,3vw,38px);line-height:1.1;margin:12px 0}
+.project-index-card p:last-child{max-width:52ch;margin-bottom:0}
+@media(max-width:650px){.project-reading,.project-index-grid{grid-template-columns:1fr}.project-reading{margin-bottom:40px}}

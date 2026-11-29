@@ -24,9 +24,11 @@ npx wrangler login
 npm run deploy
 ```
 
-For Cloudflare Git integration, use `redesign` as the root directory, `npm run build` as the build command, and `npx wrangler deploy` as the deploy command. `wrangler.jsonc` binds `dist/` to `ASSETS`; `worker.js` serves the assets with security headers. No application secrets or database are required. Deployment to the user's Cloudflare account has not been performed.
+For automatic production deploys, use the existing `francois-lespinasse` Worker attached to `lespinasse.ca`. In Cloudflare Workers Builds, point it at `sangfrois/sangfrois`, set the production branch to `redesign/portfolio-2026`, enable automatic builds for production pushes, and set the root directory to `redesign`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. If build watch paths are customized, include `redesign/**`. Check the build history for the pushed commit before troubleshooting browser caching. Keep the existing custom domain attached; these settings do not require a new Worker.
 
-The original GitHub Pages source remains at repository root. This directory is the complete replacement application, ready for independent deployment.
+`wrangler.jsonc` binds `dist/` to `ASSETS` and serves extensionless HTML routes. The Worker carries the production security policy for Vimeo and the existing Google Tag Manager. `npm run build` validates the generated pages, local links, metadata, and required assets before deployment. For a local Cloudflare smoke test, run `npm run build` followed by `npx wrangler dev --local`; use `npx wrangler deploy --dry-run` to validate packaging without uploading.
+
+The original GitHub Pages source remains at repository root. Only `redesign/` supplies this Worker.
 
 ## Content and PDF
 
