@@ -40,7 +40,10 @@ const news = home.match(/<section id="news"[\s\S]*?<\/section>/)?.[0];
 assert.ok(news?.includes('Rebecca Arnold') && news.includes('Interview by Gordon Lambie'), 'Missing new press credits');
 assert.equal([...news.matchAll(/class="news-item\b/g)].length, 5);
 assert.ok(home.includes('https://formspree.io/f/mvgkekbg'), 'Missing contact endpoint');
-for (const file of ['Francois-Lespinasse-CV.pdf', 'fonts/GoudyBookletter1911.ttf', 'fonts/FragmentMono-Regular.ttf', 'images/francois-lespinasse-preview.jpg']) {
+for (const file of ['Francois-Lespinasse-CV.pdf', 'fonts/GoudyBookletter1911.ttf', 'fonts/FragmentMono-Regular.ttf', 'images/francois-lespinasse-preview.jpg', 'favicon.ico', 'favicon-32x32.png', 'favicon-96x96.png', 'apple-touch-icon.png', 'web-app-manifest-192x192.png', 'web-app-manifest-512x512.png']) {
   assert.ok(fs.statSync(path.join(root, file)).size > 1000, `Invalid asset: ${file}`);
+}
+for (const file of ['favicon.svg', 'mark.svg', 'site.webmanifest']) {
+  assert.ok(fs.statSync(path.join(root, file)).size > 500, `Invalid icon/manifest asset: ${file}`);
 }
 console.log(`Production pages, links, assets and credits verified in ${root}/.`);

@@ -1,5 +1,5 @@
 import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';
-const root=path.resolve('public');const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.txt':'text/plain','.xml':'application/xml','.ttf':'font/ttf','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.pdf':'application/pdf'};
+const root=path.resolve('public');const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain','.xml':'application/xml','.ttf':'font/ttf','.jpg':'image/jpeg','.png':'image/png','.ico':'image/x-icon','.webp':'image/webp','.svg':'image/svg+xml','.pdf':'application/pdf'};
 http.createServer(async(req,res)=>{try{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/\/+$/,'')||'/';
   const file=pathname==='/'?'/index.html':path.extname(pathname)?pathname:pathname+'.html';

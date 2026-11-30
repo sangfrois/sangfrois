@@ -1,0 +1,30 @@
+{
+  "name": "François Lespinasse",
+  "short_name": "f∴l",
+  "description": "~/ disciplinary rule bender. montréal artist and researcher in neuroscience, ethnography, AI, poetry, theatre, and sound. designing enactivations where people improvise with machines.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#162621",
+  "theme_color": "#162621",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
