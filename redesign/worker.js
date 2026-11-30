@@ -15,6 +15,9 @@ export default {
   async fetch(request, env) {
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
+    if (headers.get('Content-Type') === 'text/html') {
+      headers.set('Content-Type', 'text/html; charset=utf-8');
+    }
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('Content-Security-Policy', csp);
